@@ -1,0 +1,15 @@
+# Keeps the free Render instance of 7nesttherapy.com awake.
+# The free plan sleeps after 15 idle minutes and the first visitor then waits about 12 seconds on a blank page.
+# Actions minutes are free on a public repo, so this costs nothing and does not use the private site repo allowance.
+name: keepalive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /health so the site does not sleep
+        run: curl -sS --max-time 60 -f -o /dev/null https://7nesttherapy.com/health
